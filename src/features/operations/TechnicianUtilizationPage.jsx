@@ -38,7 +38,7 @@ export default function TechnicianUtilization() {
 
   return (
     <div>
-      <PageHeader title="Technician Utilization" subtitle="On-site service time as a share of each technician's working-day span (first check-in → last check-out)." />
+      <PageHeader title="Technician Utilization" subtitle="Service time + 1 hr lunch as a share of an 8-hour day, per technician (per route-day, summed over the period)." />
       <div className="card p-3 mb-5 flex flex-wrap items-end gap-3">
         <DateRangeFilter value={range} onChange={setRange} min={opts.data?.earliestDate} max={opts.data?.latestDate} />
         <label className="flex flex-col"><span className="field-label">Route</span>

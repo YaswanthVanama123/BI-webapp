@@ -272,7 +272,7 @@ export default function RouteCalendar() {
                 <KpiCard icon={MapPin} tone="info" label="Stops" value={formatNumber(k.stops)} sub={`${formatNumber(k.avgStopsPerDay)} per day`} />
                 <KpiCard icon={Clock} tone="neutral" label="Avg time / stop" value={formatMinutes(k.avgServiceMinutes)} sub="on-site per stop" />
                 <KpiCard icon={DollarSign} tone="success" label="Revenue" value={formatCurrency(k.revenue)} sub={`${formatCurrency(k.avgRevenuePerDay)} per day · before tax`} />
-                <KpiCard icon={Gauge} tone={utilTone(k.utilizationPct)} label="Utilization" value={formatPercent(k.utilizationPct)} sub="on-site ÷ day span" progress={k.utilizationPct} />
+                <KpiCard icon={Gauge} tone={utilTone(k.utilizationPct)} label="Utilization" value={formatPercent(k.utilizationPct)} sub="(service + 1h lunch) ÷ 8h" progress={k.utilizationPct} />
               </div>
 
               <div className="card overflow-hidden">

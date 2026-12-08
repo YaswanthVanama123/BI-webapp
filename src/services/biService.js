@@ -33,6 +33,7 @@ const biService = {
   refreshInvoiceLines: (body) => post('/invoices/refresh-lines', body || {}, { timeout: 60000 }),
   invoiceRefreshStatus: () => get('/invoices/refresh-lines/status'),
   routeUsers: () => get('/route-users'),
+  formulas: () => get('/formulas'),
 
   revenueByCategory: (f) => get('/revenue/by-category', f),
   revenueCategoryDetail: (f) => get('/revenue/category-detail', f),

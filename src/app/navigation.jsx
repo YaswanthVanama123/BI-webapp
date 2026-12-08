@@ -2,7 +2,7 @@ import React from 'react';
 import {
   LayoutDashboard, Gauge, MapPin, TrendingUp, Route as RouteIcon, Clock,
   DollarSign, PieChart, Layers, Users, Wallet, Tags,
-  Database, RefreshCw, FileText, ClipboardCheck, Navigation, Milestone, Network, UserCheck, ShieldCheck,
+  Database, RefreshCw, FileText, ClipboardCheck, Navigation, Milestone, Network, UserCheck, ShieldCheck, Sigma,
 } from 'lucide-react';
 
 import DashboardPage from '@/features/dashboard/DashboardPage';
@@ -25,6 +25,7 @@ import PayrollHoursPage from '@/features/cost/PayrollHoursPage';
 import CustomersPage from '@/features/reference/CustomersPage';
 import CustomerOverviewPage from '@/features/reference/CustomerOverviewPage';
 import DataPullPage from '@/features/reference/DataPullPage';
+import FormulasPage from '@/features/reference/FormulasPage';
 import SyncStatusPage from '@/features/governance/SyncStatusPage';
 import ConnectionsPage from '@/features/governance/ConnectionsPage';
 import UserManagementPage from '@/features/admin/UserManagementPage';
@@ -35,6 +36,7 @@ const SECTIONS = [
     items: [
       { to: '/', end: true, label: 'Dashboard', icon: LayoutDashboard, hideFilters: true, element: <RouteCalendarPage /> },
       { to: '/', end: true, label: 'Dashboard', icon: LayoutDashboard, hideFilters: true, hidden: true, element: <DashboardPage /> },
+      { to: '/formulas', label: 'Formulas', icon: Sigma, hideFilters: true, element: <FormulasPage /> },
     ],
   },
   {
