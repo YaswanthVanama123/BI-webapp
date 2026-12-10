@@ -61,8 +61,8 @@ function monthOptions(minMonth, maxMonth) {
 function weekSummary(week, byDate) {
   const rows = week.map((d) => (d ? byDate.get(d) : null)).filter(Boolean);
   if (!rows.length) return null;
-  const t = rows.reduce((a, r) => ({ stops: a.stops + r.stops, revenue: a.revenue + r.revenue, service: a.service + r.serviceMinutes, span: a.span + r.spanMinutes }), { stops: 0, revenue: 0, service: 0, span: 0 });
-  return { days: rows.length, stops: t.stops, revenue: t.revenue, utilizationPct: t.span ? (t.service / t.span) * 100 : null };
+  const t = rows.reduce((a, r) => ({ stops: a.stops + r.stops, revenue: a.revenue + r.revenue, credited: a.credited + (r.creditedMinutes || 0), available: a.available + (r.availableMinutes || 0) }), { stops: 0, revenue: 0, credited: 0, available: 0 });
+  return { days: rows.length, stops: t.stops, revenue: t.revenue, creditedMinutes: t.credited, availableMinutes: t.available, utilizationPct: t.available ? Math.round((t.credited / t.available) * 1000) / 10 : null };
 }
 
 const exportColumns = [
@@ -73,6 +73,8 @@ const exportColumns = [
   { key: 'tax', header: 'Tax' },
   { key: 'billed', header: 'Billed incl. tax' },
   { key: 'utilizationPct', header: 'Utilization %' },
+  { key: 'creditedMinutes', header: 'Service + lunch (min)' },
+  { key: 'availableMinutes', header: 'Hours counted (min)' },
   { key: 'serviceMinutes', header: 'On-site (min)' },
   { key: 'spanMinutes', header: 'Day span (min)' },
   { key: 'routes', header: 'Routes' },
@@ -186,6 +188,7 @@ function WeekCell({ summary }) {
       <div className="mt-1.5 space-y-0.5 text-xs">
         <MetricRow label="Stops">{formatNumber(summary.stops)}</MetricRow>
         <MetricRow label="Days">{formatNumber(summary.days)}</MetricRow>
+        <MetricRow label="Hours counted">{shortMinutes(summary.availableMinutes)}</MetricRow>
       </div>
       <UtilRow pct={summary.utilizationPct} tone={tone} />
     </div>
@@ -272,7 +275,7 @@ export default function RouteCalendar() {
                 <KpiCard icon={MapPin} tone="info" label="Stops" value={formatNumber(k.stops)} sub={`${formatNumber(k.avgStopsPerDay)} per day`} />
                 <KpiCard icon={Clock} tone="neutral" label="Avg time / stop" value={formatMinutes(k.avgServiceMinutes)} sub="on-site per stop" />
                 <KpiCard icon={DollarSign} tone="success" label="Revenue" value={formatCurrency(k.revenue)} sub={`${formatCurrency(k.avgRevenuePerDay)} per day · before tax`} />
-                <KpiCard icon={Gauge} tone={utilTone(k.utilizationPct)} label="Utilization" value={formatPercent(k.utilizationPct)} sub="(service + 1h lunch) ÷ 8h" progress={k.utilizationPct} />
+                <KpiCard icon={Gauge} tone={utilTone(k.utilizationPct)} label="Utilization" value={formatPercent(k.utilizationPct)} sub={`${formatMinutes(k.creditedMinutes)} of ${formatMinutes(k.availableMinutes)} (${formatMinutes(k.workdayMinutes)}/day)`} progress={k.utilizationPct} />
               </div>
 
               <div className="card overflow-hidden">

@@ -19,6 +19,9 @@ const columns = [
   { key: 'spanMinutes', header: 'Working span', align: 'right', render: (r) => formatMinutes(r.spanMinutes), csv: (r) => formatMinutes(r.spanMinutes) },
   { key: 'idleMinutes', header: 'Idle', align: 'right', render: (r) => formatMinutes(r.idleMinutes), csv: (r) => formatMinutes(r.idleMinutes) },
   { key: 'avgServicePerStop', header: 'Svc/stop', align: 'right', render: (r) => formatMinutes(r.avgServicePerStop), csv: (r) => formatMinutes(r.avgServicePerStop) },
+  { key: 'hoursPerDay', header: 'Hours per day', align: 'right', render: (r) => formatMinutes((r.availableMinutes && r.days ? r.availableMinutes / r.days : 0)), csv: (r) => formatMinutes((r.availableMinutes && r.days ? r.availableMinutes / r.days : 0)) },
+  { key: 'availableMinutes', header: 'Hours counted', align: 'right', render: (r) => formatMinutes(r.availableMinutes), csv: (r) => formatMinutes(r.availableMinutes) },
+  { key: 'creditedMinutes', header: 'Service + lunch', align: 'right', render: (r) => formatMinutes(r.creditedMinutes), csv: (r) => formatMinutes(r.creditedMinutes) },
 ];
 
 export default function TechnicianUtilization() {
@@ -53,7 +56,7 @@ export default function TechnicianUtilization() {
         {() => (
           <div className="space-y-5">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-              <StatCard label="Avg utilization" value={formatPercent(k.avgUtilizationPct)} tone={k.avgUtilizationPct >= 60 ? 'success' : 'warning'} />
+              <StatCard label="Avg utilization" value={formatPercent(k.avgUtilizationPct)} sublabel={`${formatMinutes(k.creditedMinutes)} of ${formatMinutes(k.availableMinutes)} counted (${formatMinutes(k.workdayMinutes)} × ${formatNumber(k.routeDays)} days)`} tone={k.avgUtilizationPct >= 60 ? 'success' : 'warning'} />
               <StatCard label="Technicians" value={formatNumber(k.technicians)} />
               <StatCard label="Stops" value={formatNumber(k.stops)} sublabel={`${formatNumber(k.avgStopsPerTech)}/tech`} />
               <StatCard label="Service time" value={formatMinutes(k.serviceMinutes)} tone="success" />
