@@ -78,6 +78,9 @@ const exportColumns = [
   { key: 'serviceMinutes', header: 'On-site (min)' },
   { key: 'spanMinutes', header: 'Day span (min)' },
   { key: 'routes', header: 'Routes' },
+  { key: 'openingTime', header: 'Opening (first check-in)' },
+  { key: 'closingTime', header: 'Closing (last check-out)' },
+  { key: 'travelMinutes', header: 'Travel (min)' },
 ];
 
 function UtilBar({ pct, tone, className }) {
@@ -172,6 +175,9 @@ function DayCell({ date, row, today, top, allRoutes, onOpen }) {
       <div className="mt-1.5 space-y-0.5 text-xs">
         <MetricRow label="Stops">{formatNumber(row.stops)}</MetricRow>
         <MetricRow label="Avg time">{shortMinutes(row.avgServiceMinutes)}</MetricRow>
+        <MetricRow label="Travel">{row.travelMinutes == null ? '—' : shortMinutes(row.travelMinutes)}</MetricRow>
+        <MetricRow label="Opening">{row.openingTime || '—'}</MetricRow>
+        <MetricRow label="Closing">{row.closingTime || '—'}</MetricRow>
       </div>
       <UtilRow pct={row.utilizationPct} tone={tone} />
     </button>
@@ -273,7 +279,7 @@ export default function RouteCalendar() {
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
                 <KpiCard icon={CalendarCheck} tone="info" label="Days worked" value={formatNumber(k.days)} sub={monthTitle(shownMonth)} />
                 <KpiCard icon={MapPin} tone="info" label="Stops" value={formatNumber(k.stops)} sub={`${formatNumber(k.avgStopsPerDay)} per day`} />
-                <KpiCard icon={Clock} tone="neutral" label="Avg time / stop" value={formatMinutes(k.avgServiceMinutes)} sub="on-site per stop" />
+                <KpiCard icon={Clock} tone="neutral" label="Avg time / stop" value={formatMinutes(k.avgServiceMinutes)} sub={`travel ${k.travelMinutes != null ? formatMinutes(k.travelMinutes) : '—'} total`} />
                 <KpiCard icon={DollarSign} tone="success" label="Revenue" value={formatCurrency(k.revenue)} sub={`${formatCurrency(k.avgRevenuePerDay)} per day · before tax`} />
                 <KpiCard icon={Gauge} tone={utilTone(k.utilizationPct)} label="Utilization" value={formatPercent(k.utilizationPct)} sub={`${formatMinutes(k.creditedMinutes)} of ${formatMinutes(k.availableMinutes)} (${formatMinutes(k.workdayMinutes)}/day)`} progress={k.utilizationPct} />
               </div>
